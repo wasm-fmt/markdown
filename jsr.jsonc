@@ -7,7 +7,8 @@
 		"./esm": "./markdown_esm.js",
 		"./node": "./markdown_node.js",
 		"./bundler": "./markdown.js",
-		"./web": "./markdown_web.js"
+		"./web": "./markdown_web.js",
+		"./factory": "./markdown_factory.js"
 	},
 	"publish": {
 		"include": [

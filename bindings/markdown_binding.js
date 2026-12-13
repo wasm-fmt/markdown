@@ -10,7 +10,7 @@ const adapter = {
 		/** @type {typeof import("./markdown.d.ts")} */
 		const api = {
 			format(source, config, options = {}) {
-				return runtime.invoke("format", source, { config, onFormatEmbedded: options.onFormatEmbedded });
+				return runtime.invoke({ source, config, onFormatEmbedded: options.onFormatEmbedded });
 			},
 			createConfig(config) {
 				return /** @type {import("./markdown.d.ts").ConfigHandle} */ (runtime.createConfig(config ?? {}));

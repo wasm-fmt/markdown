@@ -2,8 +2,7 @@ import { defineBindings } from "@wasm-fmt/bindgen";
 
 export default defineBindings({
 	name: "markdown",
-	wasm: "target/wasm32-unknown-unknown/release/markdown.wasm",
-	wasmFile: "markdown_bg.wasm",
+	wasm: "target/markdown_bg.wasm",
 	adapter: "bindings/markdown_binding.js",
 	types: {
 		main: "bindings/markdown.d.ts",
