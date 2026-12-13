@@ -8,7 +8,7 @@ license     = "MIT OR Apache-2.0"
 name        = "markdown"
 readme      = "README.md"
 repository  = "https://github.com/wasm-fmt/markdown"
-version     = "0.1.6"
+version     = "0.2.0"
 
 
 [dependencies]
