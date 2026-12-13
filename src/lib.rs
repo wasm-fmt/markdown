@@ -1,7 +1,11 @@
 mod config;
 
+use std::sync::LazyLock;
+
 use crate::config::MarkdownConfig;
-use dprint_plugin_markdown::{configuration::Configuration, format_text};
+use dprint_plugin_markdown::{ArenaPool, configuration::Configuration, format_text};
+
+static ARENA_POOL: LazyLock<ArenaPool> = LazyLock::new(ArenaPool::new);
 
 #[bridge::formatter]
 fn format(
@@ -24,7 +28,7 @@ pub fn format_with_embedded(
     mut format_embedded: impl FnMut(bridge::EmbeddedRequest<'_>) -> Result<Option<String>, String>,
 ) -> Result<Option<String>, String> {
     let mut first_error = None;
-    let formatted = format_text(code, config, |tag, source, line_width| {
+    let formatted = format_text(code, config, &ARENA_POOL, |tag, source, line_width| {
         if first_error.is_some() {
             return Ok(None);
         }
