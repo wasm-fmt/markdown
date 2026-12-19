@@ -12,7 +12,7 @@ version     = "0.2.0"
 
 
 [dependencies]
-bridge                 = { package = "wasm-fmt-fdk", version = "=0.2.1", features = ["host-formatting"] }
+bridge                 = { package = "wasm-fmt-fdk", version = "=0.2.2", features = ["host-formatting"] }
 # Match the core version used by the Markdown plugin's configuration API.
 dprint-core            = "0.80.0"
 dprint-plugin-markdown = "0.31.0"
